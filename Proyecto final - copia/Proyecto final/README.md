@@ -43,15 +43,23 @@ Coordinates the execution pipeline.
 
 ---
 
-# Language Grammar
+# Language Grammar.
+
+**Σ={rule, if, then, AND, :, >, <, =, id, value}.**
+
+Program → RuleList
+
+RuleList → Rule RuleList | ε
 
 Rule → rule id : if Cond then Action
 
-Cond → Atom (AND Atom)*
+Cond → Cond AND Cond | Atom
 
 Atom → id RelOp value | id
 
 RelOp → > | < | =
+
+Action → id
 
 ---
 
@@ -65,23 +73,42 @@ RelOp → > | < | =
 
 ---
 
-# Example.
+# Test Cases.
+## Case 1.
 
 Input:
-
 ```rule r1:
-if temp > 30 AND alarm then warning
+if temp > 30 then alert
 ```
-Initial facts:
-
-```temp = 35
-alarm
+state:
+```
+temp = 35
 ```
 Output:
 
-```alarm
-warning
+<img width="249" height="391" alt="image" src="https://github.com/user-attachments/assets/97c74053-2380-43be-ba30-03c7caa6d1e6" />
+
+## Case 2.
+
+Input:
+```rule r1:
+if temp > 30 then alert
+rule r2:
+if alert then fan_on
 ```
+State:
+```
+temp = 35
+```
+Output:
+
+<img width="342" height="547" alt="image" src="https://github.com/user-attachments/assets/892a3372-18ac-4a96-961c-cbaae4c92c83" />
+
+.
+.
+.
+etc
+
 ---
 
 ## Requirements.
@@ -107,9 +134,10 @@ If you omit the state file, the interpreter uses an empty initial state.
 - Static analysis messages are printed after execution output.
 
 ## Authors.
-- Nicolas Moreno.
-- Ceyni Beltrán.
+- Nicolas Moreno Lopez.
+- Ceyni Beltrán Hoyos.
 
 ## References.
 - _[Aho - Compilers - Principles, Techniques, and Tools 2e.](https://theswissbay.ch/pdf/Gentoomen%20Library/Programming/Compiler/Aho%20-%20Compilers%20-%20Principles%2C%20Techniques%2C%20and%20Tools%202e.pdf)_
 - _[Lenguajes formales y compiladores](https://docs.google.com/presentation/d/1ORUAyMeS7zoi3NWQOuiw5Hvum1zidWQFFRdCrrUIJz8/edit?usp=sharing) (Presentation_pages 419 to 428)._
+- Fix errors: _[ChatGPT](https://chatgpt.com/)_.
